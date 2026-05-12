@@ -9,6 +9,8 @@ WebBrowser.maybeCompleteAuthSession();
 
 const GOOGLE_WEB_CLIENT_ID = '275170855925-80juj8d945nbei45d6gkpcbjtbp533db.apps.googleusercontent.com';
 const GOOGLE_ANDROID_CLIENT_ID = '275170855925-qnsjd7b0uh2idd2dk3lvfjktbrn0rb2b.apps.googleusercontent.com';
+const GOOGLE_IOS_CLIENT_ID = '275170855925-mvslaae6bscgupvs68h5bc7d6r6vdisr.apps.googleusercontent.com';
+
 
 
 export default function LoginScreen({ navigation }) {
@@ -19,6 +21,7 @@ export default function LoginScreen({ navigation }) {
   const [request, response, promptAsync] = Google.useAuthRequest({
     webClientId: GOOGLE_WEB_CLIENT_ID,
     androidClientId: GOOGLE_ANDROID_CLIENT_ID,
+    iosClientId: GOOGLE_IOS_CLIENT_ID,
     redirectUri: makeRedirectUri({ useProxy: true }),
   });
 
@@ -38,16 +41,20 @@ export default function LoginScreen({ navigation }) {
   };
 
   const handleGoogleLogin = async () => {
-    try {
-      const result = await promptAsync({ useProxy: true });
-      if (result.type === 'success') {
-        const { id_token } = result.params;
-        await loginWithGoogle(id_token);
-      }
-    } catch (error) {
-      Alert.alert('Error', 'No se pudo iniciar sesión con Google');
+  if (!request) {
+    Alert.alert('No disponible', 'Google Sign-In no está disponible en este entorno');
+    return;
+  }
+  try {
+    const result = await promptAsync();
+    if (result.type === 'success') {
+      const { id_token } = result.params;
+      await loginWithGoogle(id_token);
     }
-  };
+  } catch (error) {
+    Alert.alert('Error', 'No se pudo iniciar sesión con Google');
+  }
+};
 
   return (
     <View style={styles.container}>
