@@ -1,7 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { logoutUser } from '../services/authService';
 
-export default function HomeScreen({ navigation }) {
+export default function HomeScreen() {
   const handleLogout = async () => {
     try {
       await logoutUser();

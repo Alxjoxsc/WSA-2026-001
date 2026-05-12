@@ -11,7 +11,7 @@ const GOOGLE_WEB_CLIENT_ID = '275170855925-80juj8d945nbei45d6gkpcbjtbp533db.apps
 const GOOGLE_ANDROID_CLIENT_ID = '275170855925-qnsjd7b0uh2idd2dk3lvfjktbrn0rb2b.apps.googleusercontent.com';
 
 
-export default function LoginScreen() {
+export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -30,7 +30,6 @@ export default function LoginScreen() {
     setLoading(true);
     try {
       await loginUser(email, password);
-      navigation.replace('Home');
     } catch (error) {
       Alert.alert('Error', 'Credenciales incorrectas');
     } finally {
